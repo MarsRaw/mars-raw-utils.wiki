@@ -2,6 +2,8 @@
 
 This project aims to provide a simple means of working with publicly-available raw image data from NASA's Curiosity Rover, Perseverance Rover, and InSight lander. The project provides a set of command line tools for downloading, calibrating, and performing various functions on Mars surface images. As the images are downlinked from the spacecraft, they are uploaded to the mission websites in their unprocessed form (EDR, or Experimental Data Record). Images are made available shortly after the downlink, or up to 24 hours after downlink, depending on requirements set by instrument leads. The Mars Raw Utils (MRU) interfaces with the websites to fetch these images and their associated metadata. Calibration is performed depending on the camera specifications, image compression applied by NASA, and user preference. 
 
+*NOTE:* These images have had some level of lossy compression applied to them or stretched in some way, reducing their value for full science. These images are best suited for the space and planetary imaging enthusiasts along with artists. The calibration methods in MRU are simplified and adapted to deal with the public formats used by NASA online. They have not been vetted or reviewed by the individual instrument teams. Should you require the full data products, I recommend waiting until they are available in the Planetary Data System and have been processed using the full mission calibration pipeline. 
+
 # Data Sources: 
 
 Curiosity: [https://mars.nasa.gov/msl/multimedia/raw-images/](https://mars.nasa.gov/msl/multimedia/raw-images/)
@@ -151,6 +153,8 @@ CB2:
 
 ![ZL0_0401_0702535165_826ECM_N0191126ZCAM05101_1100LMJ01-rjcal-cb2](https://user-images.githubusercontent.com/6969004/165225153-483e87ef-4b0a-4ed8-8c3a-0c5e7dc1e3ff.jpg)
 
+## Creating Custom Calibration Profiles
+_TODO_
 
 
 
