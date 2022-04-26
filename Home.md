@@ -68,7 +68,8 @@ NSYT/
        ...
 ```
 
-# Usage Example:
+# Examples
+## Quick MSL Example:
 Say you look at the MSL raw image site and you identify MastCam and MAHLI images that you would like to work on from sol 3451:
 ```
 cd MSL
@@ -83,5 +84,73 @@ msl_mahli_calibrate -i *jpg -v
 ```
 This will apply the standard set of decompanding, blemish repair, and debayering to the images. 
 
-Some people prefer the standard companded color that appears on the public websites. For any color images, you can use the `-r` option to skip the decompanding (inverse look-up table) step. 
+Some people prefer the standard companded color that appears on the public websites. For any color images, you can use the `-r` option to skip the decompanding (inverse look-up table) step.
+
+## MSL Dust Devil Movies
+Quite often, the Curiosity Rover will look for dust devils using the navigation cameras. While, for varying reasons, there are a number of different sequences used, we will are looking for the mono subframed 21-frame dust devil movie with sequence id `NCAM00595`. Well, we find one that was executed on sol 3418. Because we are looking for a specific seqid, we can use the `-S` option to only download matching images.
+
+```
+mkdir -p 3418/ECAM
+cd 3418/ECAM
+msl_fetch_raw -c NAV_RIGHT -s 3418 -S NCAM00595
+```
+
+The NavCam calibration routine includes hot pixel detection and correction with the `-t` option and a threshold value, which we'll use to clean up the movie frames. 
+```
+msl_ecam_calibrate -i *jpg -v -t 2.0
+```
+We will now put the frames together into a difference gif. This computes a mean value of all the frames, and for each frame subtracts it from that mean to derive a differential. The differential is stretched and re-added back to the mean. In this example, we will have the differential itself on the top and the differential+mean on the bottom:
+```
+diffgif -i *NCAM00595*-rjcal.png -o DustDevil_3418_NCAM00595_rjcal.gif -v -b 0 -w 2.0 -g 2.5 -l 5 -d 20 -p stacked
+```
+Result:
+
+![DustDevil_3418_NCAM00595_rjcal-small](https://user-images.githubusercontent.com/6969004/165222827-af07a854-3e5e-4793-9eb9-a99cc9fdd04a.gif)
+
+## Calibration Profiles
+Most calibration routines support profiles which provide a standard set of parameters, or presets, each providing different output products. Say you find some nice Perseverance Mastcam-Z images on sol 401. We also just want to download the grayscale bayer-pattern images, which we can do by adding the `-S ECM` option on the fetch command.
+```
+mkdir -p 0401/ZCAM
+cd 0401/ZCAM
+m20_fetch_raw -c MASTCAM -s 401 -S ECM
+```
+Now we want to calibrate them using all the available profiles to see what comes out using the `-P <profiles>` option.
+```
+m20_zcam_calibrate -i *J0?.png -v -P m20_zcam_bay m20_zcam_ilt m20_zcam_rad m20_zcam_cwb m20_zcam_cb2
+```
+These profiles provide:
+* *BAY* - Debayered raw
+* *ILT* - Inverse lookup table decompanding
+* *RAD* - Radiometric correction
+* *CWB* - Color white balancing
+* *CB2* - Color white balancing, but a little more subtle.
+
+Result:
+
+Original:
+
+![ZL0_0401_0702535165_826ECM_N0191126ZCAM05101_1100LMJ01](https://user-images.githubusercontent.com/6969004/165225147-01312971-265e-45e6-b37b-4238cdd486a9.jpg)
+
+BAY:
+
+![ZL0_0401_0702535165_826ECM_N0191126ZCAM05101_1100LMJ01-rjcal-bay](https://user-images.githubusercontent.com/6969004/165225150-ec15c0af-bf53-4d45-a3e0-d082253a6975.jpg)
+
+ILT:
+
+![ZL0_0401_0702535165_826ECM_N0191126ZCAM05101_1100LMJ01-rjcal-ilt](https://user-images.githubusercontent.com/6969004/165225158-6ab93a30-35c1-4839-b110-55cd6950edf5.jpg)
+
+RAD:
+
+![ZL0_0401_0702535165_826ECM_N0191126ZCAM05101_1100LMJ01-rjcal-rad](https://user-images.githubusercontent.com/6969004/165225160-1215db16-aba9-4e2a-afa9-445721b7535c.jpg)
+
+CWB:
+
+![ZL0_0401_0702535165_826ECM_N0191126ZCAM05101_1100LMJ01-rjcal-cwb](https://user-images.githubusercontent.com/6969004/165225157-4e48ecb3-db41-4881-bc7d-5e8b8c99d707.jpg)
+
+CB2:
+
+![ZL0_0401_0702535165_826ECM_N0191126ZCAM05101_1100LMJ01-rjcal-cb2](https://user-images.githubusercontent.com/6969004/165225153-483e87ef-4b0a-4ed8-8c3a-0c5e7dc1e3ff.jpg)
+
+
+
 
