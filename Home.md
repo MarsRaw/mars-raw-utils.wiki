@@ -34,6 +34,30 @@ For Windows PowerShell, download the latest .msi installation package from the r
 ## From Source
 Check the top-level Readme for the latest instructions as to installing from source. This will require a working and updated Rust installation. 
 
+# Programs
+## MSL
+* `msl_fetch_raw` - Batch fetch of raw images from NASA public website
+* `msl_date` - Current MSL mission date & time
+* `msl_latest` - Query NASA public website for sols with images tagged as 'latest'
+## Mars2020 / Perseverance
+* `m20_fetch_raw` - Batch fetch of raw images from NASA public website
+* `m20_date` - Current Mars2020 mission date & time
+* `m20_latest` - Query NASA public website for sols with images tagged as 'latest'
+## InSight
+* `nsyt_fetch_raw` - Batch fetch of raw images from NASA public website
+* `nsyt_date` - Current InSight mission date & time
+* `nsyt_latest` - Query NASA public website for sols with images tagged as 'latest'
+## Multimission
+* `calibrate` - Batch calibration on raw images
+* `focusmerge` - Focus merge on a stack of images
+* `hpc_filter` - Runs hot pixel detection and correction
+* `inpaint_filter` - Runs an inpaint filter on an image
+* `levels` - Apply Photoshop/Gimp-like levels correction
+* `crop` - Crop an image
+* `debayer` - Debayers an image
+* `diffgif` - Generate a differential gif on a set of images
+* `gen_mean_stack` - Generate a mean (average) of a set of images
+
 # Fetching Raw Images
 Fetch images from each mission using the mission-appropriate command, such as `msl_fetch_raw`, `m20_fetch_raw`, and `nsyt_fetch_raw`. To see which instruments to use when downloading, type `msl_fetch_raw -i` (replacing `msl` with the `m20` and `nsyt` as needed). Some instruments have shortcuts in there, such as `MASTCAM` which will send both `MAST_LEFT` and `MAST_RIGHT` to the server. Multiple instruments can be used at a time. 
 
