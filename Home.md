@@ -37,6 +37,81 @@ Check the top-level Readme for the latest instructions as to installing from sou
 # Fetching Raw Images
 Fetch images from each mission using the mission-appropriate command, such as `msl_fetch_raw`, `m20_fetch_raw`, and `nsyt_fetch_raw`. To see which instruments to use when downloading, type `msl_fetch_raw -i` (replacing `msl` with the `m20` and `nsyt` as needed). Some instruments have shortcuts in there, such as `MASTCAM` which will send both `MAST_LEFT` and `MAST_RIGHT` to the server. Multiple instruments can be used at a time. 
 
+## Supported Instrument Identifiers:
+### MSL
+```
+NAV_LEFT
+  NAV_LEFT_A
+  NAV_LEFT_B
+NAV_RIGHT
+  NAV_RIGHT_A
+  NAV_RIGHT_B
+CHEMCAM
+  CHEMCAM_RMI
+MAHLI
+  MAHLI
+MASTCAM
+  MAST_LEFT
+  MAST_RIGHT
+MARDI
+  MARDI
+HAZ_FRONT
+  FHAZ_RIGHT_A
+  FHAZ_LEFT_A
+  FHAZ_RIGHT_B
+  FHAZ_LEFT_B
+HAZ_REAR
+  RHAZ_RIGHT_A
+  RHAZ_LEFT_A
+  RHAZ_RIGHT_B
+  RHAZ_LEFT_B
+```
+### Mars2020
+```
+SUPERCAM
+  SUPERCAM_RMI
+HELI_NAV
+  HELI_NAV
+WATSON
+  SHERLOC_WATSON
+HAZ_FRONT
+  FRONT_HAZCAM_LEFT_A
+  FRONT_HAZCAM_LEFT_B
+  FRONT_HAZCAM_RIGHT_A
+  FRONT_HAZCAM_RIGHT_B
+NAVCAM
+  NAVCAM_LEFT
+  NAVCAM_RIGHT
+EDLCAM
+  EDL_DDCAM
+  EDL_PUCAM1
+  EDL_PUCAM2
+  EDL_RUCAM
+  EDL_RDCAM
+  LCAM
+CACHECAM
+  CACHECAM
+HAZ_REAR
+  REAR_HAZCAM_LEFT
+  REAR_HAZCAM_RIGHT
+MASTCAM
+  MCZ_LEFT
+  MCZ_RIGHT
+PIXL
+  PIXL_MCC
+SKYCAM
+  SKYCAM
+HELI_RTE
+  HELI_RTE
+```
+### InSight
+```
+ICC
+  icc
+IDC
+  idc
+```
+
 # Image Organization
 After a while, a single or ad-hoc directory structure for downloading raw images can get unwieldy and inefficient, especially if you prefer to hold on to images for later usage. A simple recommended structure can follow a mission/sol/instrument/images.png format, such as:
 ```
@@ -79,10 +154,10 @@ mkdir -p 3451/MCAM
 mkdir -p 3451/MAHLI
 cd 3451/MCAM
 msl_fetch_raw -c MASTCAM -s 3451
-msl_mcam_calibrate -i *jpg -v
+calibrate -i *jpg
 cd ../MAHLI
 msl_fetch_raw -c MAHLI -s 3451
-msl_mahli_calibrate -i *jpg -v
+calibrate -i *jpg
 ```
 This will apply the standard set of decompanding, blemish repair, and debayering to the images. 
 
@@ -99,7 +174,7 @@ msl_fetch_raw -c NAV_RIGHT -s 3418 -S NCAM00595
 
 The NavCam calibration routine includes hot pixel detection and correction with the `-t` option and a threshold value, which we'll use to clean up the movie frames. 
 ```
-msl_ecam_calibrate -i *jpg -v -t 2.0
+calibrate -i *jpg -t 2.0
 ```
 We will now put the frames together into a difference gif. This computes a mean value of all the frames, and for each frame subtracts it from that mean to derive a differential. The differential is stretched and re-added back to the mean. In this example, we will have the differential itself on the top and the differential+mean on the bottom:
 ```
@@ -118,7 +193,7 @@ m20_fetch_raw -c MASTCAM -s 401 -S ECM
 ```
 Now we want to calibrate them using all the available profiles to see what comes out using the `-P <profiles>` option.
 ```
-m20_zcam_calibrate -i *J0?.png -v -P m20_zcam_bay m20_zcam_ilt m20_zcam_rad m20_zcam_cwb m20_zcam_cb2
+calibrate -i *J0?.png -P m20_zcam_bay m20_zcam_ilt m20_zcam_rad m20_zcam_cwb m20_zcam_cb2
 ```
 These profiles provide:
 * *BAY* - Debayered raw
