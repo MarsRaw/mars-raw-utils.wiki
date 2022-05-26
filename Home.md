@@ -34,32 +34,36 @@ For Windows PowerShell, download the latest .msi installation package from the r
 ## From Source
 Check the top-level Readme for the latest instructions as to installing from source. This will require a working and updated Rust installation. 
 
+# Important for version 0.5.0:
+All the individual commands have been rolled into a single binary `mru` as subcommands. They all work more-or-less the same. Run `mru -h` to see an up-to-date list of subcommands. Then use `help <subcommand>` for specific details (e.g. `mru help anaglyph`).
+
 # Programs
 ## MSL
-* `msl_fetch_raw` - Batch fetch of raw images from NASA public website
-* `msl_date` - Current MSL mission date & time
-* `msl_latest` - Query NASA public website for sols with images tagged as 'latest'
+* `mru msl-fetch` - Batch fetch of raw images from NASA public website
+* `mru msl-date` - Current MSL mission date & time
+* `mru msl-latest` - Query NASA public website for sols with images tagged as 'latest'
 ## Mars2020 / Perseverance
-* `m20_fetch_raw` - Batch fetch of raw images from NASA public website
-* `m20_date` - Current Mars2020 mission date & time
-* `m20_latest` - Query NASA public website for sols with images tagged as 'latest'
+* `mru m20-fetch` - Batch fetch of raw images from NASA public website
+* `mru m20-date` - Current Mars2020 mission date & time
+* `mru m20-latest` - Query NASA public website for sols with images tagged as 'latest'
 ## InSight
-* `nsyt_fetch_raw` - Batch fetch of raw images from NASA public website
-* `nsyt_date` - Current InSight mission date & time
-* `nsyt_latest` - Query NASA public website for sols with images tagged as 'latest'
+* `mru nsyt-fetch` - Batch fetch of raw images from NASA public website
+* `mru nsyt-date` - Current InSight mission date & time
+* `mru nsyt-latest` - Query NASA public website for sols with images tagged as 'latest'
 ## Multimission
-* `calibrate` - Batch calibration on raw images
-* `focusmerge` - Focus merge on a stack of images
-* `hpc_filter` - Runs hot pixel detection and correction
-* `inpaint_filter` - Runs an inpaint filter on an image
-* `levels` - Apply Photoshop/Gimp-like levels correction
-* `crop` - Crop an image
-* `debayer` - Debayers an image
-* `diffgif` - Generate a differential gif on a set of images
-* `gen_mean_stack` - Generate a mean (average) of a set of images
+* `mru anaglyph` - Generate a red/blue 3d anaglyph from a stereo pair
+* `mru calibrate` - Batch calibration on raw images
+* `mru focus-merge` - Focus merge on a stack of images
+* `mru hpc-filter` - Runs hot pixel detection and correction
+* `mru inpaint` - Runs an inpaint filter on an image
+* `mru levels` - Apply Photoshop/Gimp-like levels correction
+* `mru crop` - Crop an image
+* `mru debayer` - Debayers an image
+* `mru diffgif` - Generate a differential gif on a set of images
+* `mru mean-stack` - Generate a mean (average) of a set of images
 
 # Fetching Raw Images
-Fetch images from each mission using the mission-appropriate command, such as `msl_fetch_raw`, `m20_fetch_raw`, and `nsyt_fetch_raw`. To see which instruments to use when downloading, type `msl_fetch_raw -i` (replacing `msl` with the `m20` and `nsyt` as needed). Some instruments have shortcuts in there, such as `MASTCAM` which will send both `MAST_LEFT` and `MAST_RIGHT` to the server. Multiple instruments can be used at a time. 
+Fetch images from each mission using the mission-appropriate command, such as `mru msl-fetch`, `mru m20-fetch`, and `mru nsyt-fetch`. To see which instruments to use when downloading, type `mru msl-fetch -i` (replacing `msl` with the `m20` and `nsyt` as needed). Some instruments have shortcuts in there, such as `MASTCAM` which will send both `MAST_LEFT` and `MAST_RIGHT` to the server. Multiple instruments can be used at a time. 
 
 ## Supported Instrument Identifiers:
 ### MSL
@@ -177,11 +181,11 @@ cd MSL
 mkdir -p 3451/MCAM
 mkdir -p 3451/MAHLI
 cd 3451/MCAM
-msl_fetch_raw -c MASTCAM -s 3451
-calibrate -i *jpg
+mru msl-fetch -c MASTCAM -s 3451
+mru calibrate -i *jpg
 cd ../MAHLI
-msl_fetch_raw -c MAHLI -s 3451
-calibrate -i *jpg
+mru msl-fetch -c MAHLI -s 3451
+mru calibrate -i *jpg
 ```
 This will apply the standard set of decompanding, blemish repair, and debayering to the images. 
 
@@ -193,16 +197,16 @@ Quite often, the Curiosity Rover will look for dust devils using the navigation 
 ```
 mkdir -p 3418/ECAM
 cd 3418/ECAM
-msl_fetch_raw -c NAV_RIGHT -s 3418 -S NCAM00595
+mru msl-fetch -c NAV_RIGHT -s 3418 -S NCAM00595
 ```
 
 The NavCam calibration routine includes hot pixel detection and correction with the `-t` option and a threshold value, which we'll use to clean up the movie frames. 
 ```
-calibrate -i *jpg -t 2.0
+mru calibrate -i *jpg -t 2.0
 ```
 We will now put the frames together into a difference gif. This computes a mean value of all the frames, and for each frame subtracts it from that mean to derive a differential. The differential is stretched and re-added back to the mean. In this example, we will have the differential itself on the top and the differential+mean on the bottom:
 ```
-diffgif -i *NCAM00595*-rjcal.png -o DustDevil_3418_NCAM00595_rjcal.gif -v -b 0 -w 2.0 -g 2.5 -l 5 -d 20 -p stacked
+mru diffgif -i *NCAM00595*-rjcal.png -o DustDevil_3418_NCAM00595_rjcal.gif -v -b 0 -w 2.0 -g 2.5 -l 5 -d 20 -p stacked
 ```
 Result:
 
@@ -213,11 +217,11 @@ Most calibration routines support profiles which provide a standard set of param
 ```
 mkdir -p 0401/ZCAM
 cd 0401/ZCAM
-m20_fetch_raw -c MASTCAM -s 401 -S ECM
+mru m20-fetch -c MASTCAM -s 401 -S ECM
 ```
 Now we want to calibrate them using all the available profiles to see what comes out using the `-P <profiles>` option.
 ```
-calibrate -i *J0?.png -P m20_zcam_bay m20_zcam_ilt m20_zcam_rad m20_zcam_cwb m20_zcam_cb2
+mru calibrate -i *J0?.png -P m20_zcam_bay m20_zcam_ilt m20_zcam_rad m20_zcam_cwb m20_zcam_cb2
 ```
 These profiles provide:
 * *BAY* - Debayered raw
