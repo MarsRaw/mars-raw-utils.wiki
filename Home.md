@@ -12,6 +12,9 @@ Perseverance: [https://mars.nasa.gov/mars2020/multimedia/raw-images/](https://ma
 
 InSight: https://mars.nasa.gov/insight/multimedia/raw-images/
 
+# Building for Release
+The release process is defined [here](Release-Process)
+
 # Installation
 ## Ubuntu (prebuilt binaries)
 Download the latest .deb file, then in a terminal:
