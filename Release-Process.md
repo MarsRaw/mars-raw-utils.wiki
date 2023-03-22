@@ -45,4 +45,4 @@ cargo wix
 If successful, the output MSI file will be located in `target/wix/`
 
 ### Mac OS
-...
+The Homebrew formula is located in another [repo](https://github.com/kmgill/homebrew-mars-raw-utils). Releases for required for Mars Raw Utils and, if there are any changes Mars Raw Utils Data. Once a new release is published, the source tarball needs to be downloaded and their public URLs and `sha256` hash need to be updated in `Formula/Marsrawutils.rb`. 
