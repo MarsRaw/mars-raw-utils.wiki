@@ -99,20 +99,8 @@ HAZ_REAR
 ```
 ### Mars2020
 ```
-SUPERCAM
-  SUPERCAM_RMI
-HELI_NAV
-  HELI_NAV
-WATSON
-  SHERLOC_WATSON
-HAZ_FRONT
-  FRONT_HAZCAM_LEFT_A
-  FRONT_HAZCAM_LEFT_B
-  FRONT_HAZCAM_RIGHT_A
-  FRONT_HAZCAM_RIGHT_B
-NAVCAM
-  NAVCAM_LEFT
-  NAVCAM_RIGHT
+SHERLOC
+  SHERLOC_ACI
 EDLCAM
   EDL_DDCAM
   EDL_PUCAM1
@@ -120,20 +108,34 @@ EDLCAM
   EDL_RUCAM
   EDL_RDCAM
   LCAM
-CACHECAM
-  CACHECAM
+WATSON
+  SHERLOC_WATSON
+SUPERCAM
+  SUPERCAM_RMI
 HAZ_REAR
   REAR_HAZCAM_LEFT
   REAR_HAZCAM_RIGHT
+HAZ_FRONT
+  FRONT_HAZCAM_LEFT_A
+  FRONT_HAZCAM_LEFT_B
+  FRONT_HAZCAM_RIGHT_A
+  FRONT_HAZCAM_RIGHT_B
+CACHECAM
+  CACHECAM
+PIXL
+  PIXL_MCC
+HELI_RTE
+  HELI_RTE
+NAVCAM
+  NAVCAM_LEFT
+  NAVCAM_RIGHT
 MASTCAM
   MCZ_LEFT
   MCZ_RIGHT
-PIXL
-  PIXL_MCC
+HELI_NAV
+  HELI_NAV
 SKYCAM
   SKYCAM
-HELI_RTE
-  HELI_RTE
 ```
 ### InSight
 ```
@@ -158,7 +160,9 @@ MSL/
 M20/
    0313/
        CCAM/         -> CacheCam
-       ECAM/         -> Engineering Cameras
+       NCAM/         -> Navigation Cameras
+       FHAZ/         -> Front HazCams
+       RHAZ/         -> Rear HazCams
        HNAV/         -> Ingenuity Navigation Camera
        HRTE/         -> Ingenuity RTE (color) Camera
        PIXL/         -> PIXL
@@ -224,7 +228,7 @@ mru m20-fetch -c MASTCAM -s 401 -S ECM
 ```
 Now we want to calibrate them using all the available profiles to see what comes out using the `-P <profiles>` option.
 ```
-mru calibrate -i *J0?.png -P m20_zcam_bay m20_zcam_ilt m20_zcam_rad m20_zcam_cwb m20_zcam_cb2
+mru calibrate -i *J0?.png -P m20_zcam_bay m20_zcam_ilt m20_zcam_rad m20_zcam_cwb m20_zcam_cb2 m20_zcam_dcc
 ```
 These profiles provide:
 * *BAY* - Debayered raw
@@ -232,6 +236,7 @@ These profiles provide:
 * *RAD* - Radiometric correction
 * *CWB* - Color white balancing
 * *CB2* - Color white balancing, but a little more subtle.
+* *DCC* - Decorrelated color
 
 Result:
 
