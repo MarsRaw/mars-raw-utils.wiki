@@ -39,7 +39,7 @@ C:\>cargo install cargo-wix
 
 Perform the build:
 ```
-cargo wix
+C:\>cargo wix
 ```
 
 If successful, the output MSI file will be located in `target/wix/`
